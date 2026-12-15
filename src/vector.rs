@@ -4,7 +4,7 @@ use std::fmt;
 // derive gives us `{:?}` printing, `.clone()` and `==` for free.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Vector<K> {
-    data: Vec<K>,
+    pub(crate) data: Vec<K>,
 }
 
 impl<K> Vector<K> {

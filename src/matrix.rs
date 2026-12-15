@@ -1,12 +1,12 @@
 use std::fmt;
 
-// Stored as one flat Vec in row-major order: element (row, col) lives at
-// index `row * cols + col`. One allocation instead of a Vec per row.
+// Stored as one flat Vec in col-major order: element (row, col) lives at
+// index `col * rows + row`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Matrix<K> {
     rows: usize,
     cols: usize,
-    data: Vec<K>,
+    pub(crate) data: Vec<K>,
 }
 
 impl<K> Matrix<K> {
@@ -19,21 +19,19 @@ impl<K> Matrix<K> {
     }
 }
 
-// Enables `Matrix::from([[1., 2.], [3., 4.]])`, one inner array per row.
-impl<K, const R: usize, const C: usize> From<[[K; C]; R]> for Matrix<K> {
-    fn from(array: [[K; C]; R]) -> Self {
+// Enables `Matrix::from([[1., 3.], [2., 4.]])`, one inner array per col.
+impl<K, const C: usize, const R: usize> From<[[K; R]; C]> for Matrix<K> {
+    fn from(array: [[K; R]; C]) -> Self {
         let data: Vec<K> = array.into_iter().flatten().collect();
         Matrix {
-            rows: R,
             cols: C,
+            rows: R,
             data,
         }
     }
 }
 
-// Prints one row per line:
-// [1, 2]
-// [3, 4]
+// Prints one row per line
 impl<K: fmt::Display> fmt::Display for Matrix<K> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         for row in 0..self.rows {
@@ -45,7 +43,7 @@ impl<K: fmt::Display> fmt::Display for Matrix<K> {
                 if col > 0 {
                     write!(f, ", ")?;
                 }
-                write!(f, "{}", self.data[row * self.cols + col])?;
+                write!(f, "{}", self.data[col * self.rows + row])?;
             }
             write!(f, "]")?;
         }
@@ -60,13 +58,13 @@ mod tests {
     #[test]
     fn from_nested_array() {
         let m = Matrix::from([[1, 2, 3], [4, 5, 6]]);
-        assert_eq!(m.rows(), 2);
-        assert_eq!(m.cols(), 3);
+        assert_eq!(m.cols(), 2);
+        assert_eq!(m.rows(), 3);
     }
 
     #[test]
     fn display() {
         let m = Matrix::from([[1, 2], [3, 4]]);
-        assert_eq!(m.to_string(), "[1, 2]\n[3, 4]");
+        assert_eq!(m.to_string(), "[1, 3]\n[2, 4]");
     }
 }

@@ -1,0 +1,78 @@
+use std::fmt::{Debug, Display};
+use std::ops::{Add, AddAssign, Div, Mul, MulAssign, Neg, Sub, SubAssign};
+
+// Everything the exercises need from a number type. The supertraits after
+// the colon are required of any implementor, so `K: Scalar` implies them all.
+// No PartialOrd ( < ) as prep for complex nums.
+pub trait Scalar:
+    Copy
+    + PartialEq
+    + Debug
+    + Display
+    + Add<Output = Self>
+    + Sub<Output = Self>
+    + Mul<Output = Self>
+    + Div<Output = Self>
+    + Neg<Output = Self>
+    + AddAssign
+    + SubAssign
+    + MulAssign
+{
+    fn zero() -> Self;
+    fn one() -> Self;
+    fn mul_add(self, a: Self, b: Self) -> Self;
+}
+
+impl Scalar for f32 {
+    fn zero() -> Self {
+        0.0
+    }
+
+    fn one() -> Self {
+        1.0
+    }
+
+    fn mul_add(self, a: Self, b: Self) -> Self {
+        f32::mul_add(self, a, b)
+    }
+}
+
+impl Scalar for f64 {
+    fn zero() -> Self {
+        0.0
+    }
+
+    fn one() -> Self {
+        1.0
+    }
+
+    fn mul_add(self, a: Self, b: Self) -> Self {
+        f64::mul_add(self, a, b)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // A generic function only sees what the Scalar bound promises
+    fn dot3<K: Scalar>(u: [K; 3], v: [K; 3]) -> K {
+        let mut acc = K::zero();
+        for i in 0..3 {
+            acc = u[i].mul_add(v[i], acc);
+        }
+        acc
+    }
+
+    #[test]
+    fn identities() {
+        assert_eq!(f32::zero(), 0.0);
+        assert_eq!(f64::one(), 1.0);
+    }
+
+    #[test]
+    fn mul_add_matches_plain_math() {
+        assert_eq!(2.0_f32.mul_add(3.0, 1.0), 7.0);
+        assert_eq!(dot3([1.0_f64, 2.0, 3.0], [4.0, 5.0, 6.0]), 32.0);
+    }
+}
