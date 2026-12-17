@@ -1,9 +1,11 @@
 // Crate root. A file in src/ only becomes part of the crate once it is
 // declared here with `mod`. Add one line per exercise as you go, e.g.:
-mod ex00;
+// mod ex00;
 pub mod matrix;
 pub mod scalar;
 pub mod vector;
+mod ex00;
+mod ex01;
 
 // Re-exports, so users write `use matrix::Vector` instead of
 // `use matrix::vector::Vector`.

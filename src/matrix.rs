@@ -22,6 +22,8 @@ impl<K> Matrix<K> {
 // Enables `Matrix::from([[1., 3.], [2., 4.]])`, one inner array per col.
 impl<K, const C: usize, const R: usize> From<[[K; R]; C]> for Matrix<K> {
     fn from(array: [[K; R]; C]) -> Self {
+        assert_eq!(C, 0, "A side of a Matrix can't be 0 in length (cols)");
+        assert_eq!(R, 0, "A side of a Matrix can't be 0 in length (rows)");
         let data: Vec<K> = array.into_iter().flatten().collect();
         Matrix {
             cols: C,

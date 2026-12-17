@@ -1,4 +1,7 @@
+use crate::Scalar;
+
 use std::fmt;
+use std::ops::AddAssign;
 
 // `K` is the scalar type (f32, f64, later a complex number for the bonus).
 // derive gives us `{:?}` printing, `.clone()` and `==` for free.
@@ -17,6 +20,7 @@ impl<K> Vector<K> {
 // `const N: usize` makes this work for arrays of any length.
 impl<K, const N: usize> From<[K; N]> for Vector<K> {
     fn from(array: [K; N]) -> Self {
+        assert_eq!(N, 0, "Vector can't be of 0 dimensions");
         Vector {
             data: Vec::from(array),
         }
@@ -34,6 +38,12 @@ impl<K: fmt::Display> fmt::Display for Vector<K> {
             }
         }
         Ok(())
+    }
+}
+
+impl<K: Scalar> AddAssign<&Vector<K>> for Vector<K> {
+    fn add_assign(&mut self, rhs: &Vector<K>) {
+        self.add(rhs);
     }
 }
 
