@@ -26,14 +26,14 @@ impl<K, const N: usize> From<[K; N]> for Vector<K> {
 // Enables `println!("{}", v)`, printed as `[1, 2, 3]`.
 impl<K: fmt::Display> fmt::Display for Vector<K> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "[")?;
+        let l = self.size();
         for (i, value) in self.data.iter().enumerate() {
-            if i > 0 {
-                write!(f, ", ")?;
+            write!(f, "[ {} ]", value)?;
+            if i != l - 1 {
+                write!(f, "\n")?;
             }
-            write!(f, "{}", value)?;
         }
-        write!(f, "]")
+        Ok(())
     }
 }
 
