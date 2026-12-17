@@ -51,6 +51,6 @@ mod tests {
     #[test]
     fn display() {
         let v = Vector::from([1, 2, 3]);
-        assert_eq!(v.to_string(), "[1, 2, 3]");
+        assert_eq!(v.to_string(), "[ 1 ]\n[ 2 ]\n[ 3 ]");
     }
 }
