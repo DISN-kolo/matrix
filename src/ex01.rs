@@ -16,10 +16,10 @@ impl<K: Scalar> Vector<K> {
         let mut result: Vector<K> = Vector {
             data: vec![K::zero(); l],
         };
-        for (v, i) in zip(u.iter(), coefs.iter()) {
-            let mut local_v: Vector<K> = v.clone();
-            local_v.scl(*i);
-            result += &local_v;
+        for (v, coef) in zip(u.iter(), coefs.iter()) {
+            for (res_item, v_item) in zip(result.data.iter_mut(), v.data.iter()) {
+                *res_item = v_item.mul_add(*coef, *res_item);
+            }
         }
         result
     }
