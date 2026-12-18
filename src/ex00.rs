@@ -26,14 +26,14 @@ impl<K: Scalar> Vector<K> {
 impl<K: Scalar> Matrix<K> {
     pub fn add(&mut self, v: &Matrix<K>) {
         assert_eq!(self.cols(), v.cols(), "Matrices of different col size");
-        assert_eq!(self.rows(), v.rows(), "Matrices of different raw size");
+        assert_eq!(self.rows(), v.rows(), "Matrices of different row size");
         for (x, y) in zip(self.data.iter_mut(), v.data.iter()) {
             *x += *y;
         }
     }
     pub fn sub(&mut self, v: &Matrix<K>) {
         assert_eq!(self.cols(), v.cols(), "Matrices of different col size");
-        assert_eq!(self.rows(), v.rows(), "Matrices of different raw size");
+        assert_eq!(self.rows(), v.rows(), "Matrices of different row size");
         for (x, y) in zip(self.data.iter_mut(), v.data.iter()) {
             *x -= *y;
         }
