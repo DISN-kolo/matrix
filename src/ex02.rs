@@ -1,12 +1,12 @@
+use crate::Matrix;
 use crate::Scalar;
 use crate::Vector;
-use crate::Matrix;
 
 use std::ops::{Add, Mul, Sub};
 
 pub fn lerp<V>(u: V, v: V, t: f32) -> V
 where
-    V: Clone + Add<Output = V> + Sub<Output = V> + Mul<f32, Output = V>
+    V: Clone + Add<Output = V> + Sub<Output = V> + Mul<f32, Output = V>,
 {
     u.clone() + (v - u) * t
 }

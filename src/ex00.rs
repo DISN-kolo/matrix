@@ -1,5 +1,5 @@
-use crate::Scalar;
 use crate::Matrix;
+use crate::Scalar;
 use crate::Vector;
 
 use std::iter::zip;

@@ -31,14 +31,8 @@ fn main() {
     // [6.0]
 
     println!("# Matrices:\n");
-    let mut u = Matrix::from([
-        [1., 2.],
-        [3., 4.]
-    ]);
-    let v = Matrix::from([
-        [7., 4.],
-        [-2., 2.]
-    ]);
+    let mut u = Matrix::from([[1., 2.], [3., 4.]]);
+    let v = Matrix::from([[7., 4.], [-2., 2.]]);
     println!("Summing a\n{}\nand a\n{}\nThe result is:", u, v);
     u.add(&v);
     println!("{}", u);
@@ -46,14 +40,8 @@ fn main() {
     // [6.0, 6.0]
 
     println!();
-    let mut u = Matrix::from([
-        [1., 2.],
-        [3., 4.]
-    ]);
-    let v = Matrix::from([
-        [7., 4.],
-        [-2., 2.]
-    ]);
+    let mut u = Matrix::from([[1., 2.], [3., 4.]]);
+    let v = Matrix::from([[7., 4.], [-2., 2.]]);
     println!("Subtracting\n{}\nfrom\n{}\nThe result is:", v, u);
     u.sub(&v);
     println!("{}", u);
@@ -61,10 +49,7 @@ fn main() {
     // [-2.0, 2.0]
 
     println!();
-    let mut u = Matrix::from([
-        [1., 2.],
-        [3., 4.]
-    ]);
+    let mut u = Matrix::from([[1., 2.], [3., 4.]]);
     let scale_factor = 2.;
     println!("Scaling\n{} by {}\nThe result is:", u, scale_factor);
     u.scl(scale_factor);

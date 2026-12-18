@@ -16,10 +16,7 @@ fn main() {
     println!("{}", e3);
     println!("Let's lincomb them with {:?}", lambda1);
     println!("Result:");
-    println!("{}", Vector::linear_combination(
-        &[e1, e2, e3],
-        &lambda1
-    ));
+    println!("{}", Vector::linear_combination(&[e1, e2, e3], &lambda1));
     // [10.]
     // [-2.]
     // [0.5]
@@ -30,10 +27,7 @@ fn main() {
     println!("{}", v2);
     println!("Let's lincomb them with {:?}", lambda2);
     println!("Result:");
-    println!("{}", Vector::linear_combination(
-        &[v1, v2],
-        &lambda2
-    ));
+    println!("{}", Vector::linear_combination(&[v1, v2], &lambda2));
     // [10.]
     // [0.]
     // [230.]
