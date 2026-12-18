@@ -37,3 +37,30 @@ impl<K: Scalar> Mul<K> for Vector<K> {
         self
     }
 }
+
+impl<K: Scalar> Add for Matrix<K> {
+    type Output = Self;
+
+    fn add(mut self, rhs: Self) -> Self {
+        Self::add(&mut self, &rhs);
+        self
+    }
+}
+
+impl<K: Scalar> Sub for Matrix<K> {
+    type Output = Self;
+
+    fn sub(mut self, rhs: Self) -> Self {
+        Self::sub(&mut self, &rhs);
+        self
+    }
+}
+
+impl<K: Scalar> Mul<K> for Matrix<K> {
+    type Output = Self;
+
+    fn mul(mut self, rhs: K) -> Self {
+        self.scl(rhs);
+        self
+    }
+}
