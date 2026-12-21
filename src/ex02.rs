@@ -105,3 +105,66 @@ impl<K: Scalar> Mul<K> for Matrix<K> {
         self
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Relative tolerance: f32 spacing grows with magnitude (~2e-6 around 27)
+    fn assert_close(a: f32, b: f32) {
+        let tolerance = 1e-6 * b.abs().max(1.);
+        assert!((a - b).abs() <= tolerance, "{} is not close to {}", a, b);
+    }
+
+    #[test]
+    fn scalar_subject_examples() {
+        assert_eq!(lerp(0., 1., 0.), 0.);
+        assert_eq!(lerp(0., 1., 1.), 1.);
+        assert_eq!(lerp(0., 1., 0.5), 0.5);
+        assert_close(lerp(21., 42., 0.3), 27.3);
+    }
+
+    #[test]
+    fn scalar_endpoints_are_exact() {
+        let u = 0.1_f32;
+        let v = 0.3_f32;
+        assert_eq!(lerp(u, v, 0.), u);
+        assert_eq!(lerp(u, v, 1.), v);
+    }
+
+    #[test]
+    fn vector_subject_example() {
+        let result = lerp(Vector::from([2., 1.]), Vector::from([4., 2.]), 0.3);
+        assert_close(result.data[0], 2.6);
+        assert_close(result.data[1], 1.3);
+    }
+
+    #[test]
+    fn matrix_subject_example() {
+        let u = Matrix::from([[2., 1.], [3., 4.]]);
+        let v = Matrix::from([[20., 10.], [30., 40.]]);
+        let result = lerp(u, v, 0.5);
+        assert_eq!(result, Matrix::from([[11., 5.5], [16.5, 22.]]));
+    }
+
+    #[test]
+    #[should_panic(expected = "Vectors of different size")]
+    fn vector_mul_add_size_mismatch_panics() {
+        let u = Vector::from([1., 2.]);
+        u.mul_add(2., Vector::from([1., 2., 3.]));
+    }
+
+    #[test]
+    #[should_panic(expected = "Matrices of different col size")]
+    fn matrix_mul_add_col_mismatch_panics() {
+        let m = Matrix::from([[1., 2.], [3., 4.]]);
+        m.mul_add(2., Matrix::from([[1., 2.]]));
+    }
+
+    #[test]
+    #[should_panic(expected = "Matrices of different row size")]
+    fn matrix_mul_add_row_mismatch_panics() {
+        let m = Matrix::from([[1., 2.], [3., 4.]]);
+        m.mul_add(2., Matrix::from([[1.], [2.]]));
+    }
+}

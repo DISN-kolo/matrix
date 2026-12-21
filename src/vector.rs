@@ -121,4 +121,10 @@ mod tests {
         let v = Vector::from([1.0_f32, 2.0, 3.0]);
         u += &v;
     }
+
+    #[test]
+    #[should_panic(expected = "Vector can't be of 0 dimensions")]
+    fn from_empty_array_panics() {
+        let _ = Vector::<f32>::from([]);
+    }
 }

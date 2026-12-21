@@ -69,4 +69,25 @@ mod tests {
         let m = Matrix::from([[1, 2], [3, 4]]);
         assert_eq!(m.to_string(), "[1, 3]\n[2, 4]");
     }
+
+    #[test]
+    fn display_non_square() {
+        // 2 cols of 3, so it prints as 3 rows of 2
+        let m = Matrix::from([[1, 2, 3], [4, 5, 6]]);
+        assert_eq!(m.to_string(), "[1, 4]\n[2, 5]\n[3, 6]");
+    }
+
+    #[test]
+    #[should_panic(expected = "A side of a Matrix can't be 0 in length (cols)")]
+    fn zero_cols_panics() {
+        let array: [[f32; 2]; 0] = [];
+        let _ = Matrix::from(array);
+    }
+
+    #[test]
+    #[should_panic(expected = "A side of a Matrix can't be 0 in length (rows)")]
+    fn zero_rows_panics() {
+        let array: [[f32; 0]; 2] = [[], []];
+        let _ = Matrix::from(array);
+    }
 }
