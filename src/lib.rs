@@ -15,5 +15,5 @@ pub use crate::matrix::Matrix;
 pub use crate::scalar::Scalar;
 pub use crate::vector::Vector;
 
-pub use crate::ex02::lerp;
 pub use crate::ex02::MulAdd;
+pub use crate::ex02::lerp;
