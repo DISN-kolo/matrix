@@ -100,4 +100,33 @@ mod tests {
         assert_eq!(2.0_f32.mul_add(3.0, 1.0), 7.0);
         assert_eq!(dot3([1.0_f64, 2.0, 3.0], [4.0, 5.0, 6.0]), 32.0);
     }
+
+    // Called through the trait: on a concrete float, `.abs()` would pick
+    // the inherent f32::abs / f64::abs instead
+    #[test]
+    fn abs_f32() {
+        assert_eq!(Scalar::abs(-2.5_f32), 2.5);
+        assert_eq!(Scalar::abs(2.5_f32), 2.5);
+        assert_eq!(Scalar::abs(0.0_f32), 0.0);
+        assert_eq!(Scalar::abs(-0.0_f32), 0.0);
+    }
+
+    #[test]
+    fn abs_f64_returns_f32() {
+        let result: f32 = Scalar::abs(-1.5_f64);
+        assert_eq!(result, 1.5);
+        assert_eq!(Scalar::abs(1.5_f64), 1.5);
+    }
+
+    #[test]
+    fn abs_f64_beyond_f32_range_is_infinite() {
+        assert_eq!(Scalar::abs(-1e300_f64), f32::INFINITY);
+    }
+
+    #[test]
+    fn pow() {
+        assert_eq!(Scalar::pow(2.0_f32, 3.0), 8.0);
+        assert_eq!(Scalar::pow(9.0_f64, 0.5), 3.0);
+        assert_eq!(Scalar::pow(5.0_f32, 0.0), 1.0);
+    }
 }
