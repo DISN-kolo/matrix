@@ -21,6 +21,8 @@ pub trait Scalar:
     fn zero() -> Self;
     fn one() -> Self;
     fn mul_add(self, a: Self, b: Self) -> Self;
+    fn abs(self) -> f32;
+    fn pow(self, a: Self) -> Self;
 }
 
 impl Scalar for f32 {
@@ -35,6 +37,17 @@ impl Scalar for f32 {
     fn mul_add(self, a: Self, b: Self) -> Self {
         f32::mul_add(self, a, b)
     }
+
+    fn abs(self) -> f32 {
+        if self < 0. {
+            return -self;
+        }
+        self
+    }
+
+    fn pow(self, a: Self) -> Self {
+        f32::powf(self, a)
+    }
 }
 
 impl Scalar for f64 {
@@ -48,6 +61,18 @@ impl Scalar for f64 {
 
     fn mul_add(self, a: Self, b: Self) -> Self {
         f64::mul_add(self, a, b)
+    }
+
+    // this is happening because of the subject's signature having a f32
+    fn abs(self) -> f32 {
+        if self < 0. {
+            return (-self) as f32;
+        }
+        self as f32
+    }
+
+    fn pow(self, a: Self) -> Self {
+        f64::powf(self, a)
     }
 }
 
