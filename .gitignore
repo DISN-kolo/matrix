@@ -28,3 +28,4 @@ tags
 *.swp
 *.swo
 *~
+tags.lock
