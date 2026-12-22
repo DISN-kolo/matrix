@@ -22,6 +22,7 @@ pub trait Scalar:
     fn one() -> Self;
     fn mul_add(self, a: Self, b: Self) -> Self;
     fn abs(self) -> f32;
+    fn to_f32(self) -> f32;
     fn pow(self, a: Self) -> Self;
 }
 
@@ -42,6 +43,10 @@ impl Scalar for f32 {
         if self < 0. {
             return -self;
         }
+        self
+    }
+
+    fn to_f32(self) -> f32 {
         self
     }
 
@@ -68,6 +73,10 @@ impl Scalar for f64 {
         if self < 0. {
             return (-self) as f32;
         }
+        self as f32
+    }
+
+    fn to_f32(self) -> f32 {
         self as f32
     }
 
