@@ -22,7 +22,9 @@ impl<K: Scalar> Matrix<K> {
             vec.size(),
             "The amount of columns must match the length of the vector"
         );
-        Vector { data: self.mul_slice(&vec.data) }
+        Vector {
+            data: self.mul_slice(&vec.data),
+        }
     }
     pub fn mul_mat(&mut self, mat: Matrix<K>) -> Matrix<K> {
         assert_eq!(
