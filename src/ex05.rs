@@ -1,5 +1,5 @@
-use crate::Vector;
 use crate::Scalar;
+use crate::Vector;
 
 impl<K: Scalar> Vector<K> {
     pub fn angle_cos(u: &Vector<K>, v: &Vector<K>) -> f32 {

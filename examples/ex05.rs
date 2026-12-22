@@ -24,7 +24,7 @@ fn main() {
     // 0.0
     println!();
     let u = Vector::from([-1., 1.]);
-    let v = Vector::from([ 1., -1.]);
+    let v = Vector::from([1., -1.]);
     println!("Having the vectors:\n1.");
     println!("{}", u);
     println!("2.");
