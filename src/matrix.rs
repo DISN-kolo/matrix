@@ -4,8 +4,8 @@ use std::fmt;
 // index `col * rows + row`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Matrix<K> {
-    rows: usize,
-    cols: usize,
+    pub(crate) rows: usize,
+    pub(crate) cols: usize,
     pub(crate) data: Vec<K>,
 }
 
