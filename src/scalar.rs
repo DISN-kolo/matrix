@@ -1,5 +1,5 @@
 use std::fmt::{Debug, Display};
-use std::ops::{Add, AddAssign, Div, Mul, MulAssign, DivAssign, Neg, Sub, SubAssign};
+use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
 // Everything the exercises need from a number type. The supertraits after
 // the colon are required of any implementor, so `K: Scalar` implies them all.
@@ -25,7 +25,7 @@ pub trait Scalar:
     fn abs(self) -> f32;
     fn to_f32(self) -> f32;
     fn pow(self, a: Self) -> Self;
-    fn eps() -> Self;
+    fn eps() -> f32;
 }
 
 impl Scalar for f32 {
@@ -56,8 +56,8 @@ impl Scalar for f32 {
         f32::powf(self, a)
     }
 
-    fn eps() -> Self {
-        5e-5
+    fn eps() -> f32 {
+        f32::EPSILON
     }
 }
 
@@ -90,8 +90,8 @@ impl Scalar for f64 {
         f64::powf(self, a)
     }
 
-    fn eps() -> Self {
-        5e-10
+    fn eps() -> f32 {
+        f64::EPSILON as f32
     }
 }
 
