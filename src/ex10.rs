@@ -10,7 +10,6 @@ impl<K: Scalar> Matrix<K> {
                 max_index = r;
             }
         }
-        // TODO add a tolerance that depends on the largest abs in the original matrix
         if col[max_index].abs() <= tolerance {
             return None;
         }
@@ -37,9 +36,9 @@ impl<K: Scalar> Matrix<K> {
             if rows_solved == result.rows {
                 break;
             }
-            let mut curcol: &[K] = &result.data[(result.rows * c)..(result.rows * (c + 1))];
+            let curcol: &[K] = &result.data[(result.rows * c)..(result.rows * (c + 1))];
             //println!("It's {:?}", curcol);
-            let mut pivot_index_result =
+            let pivot_index_result =
                 Self::find_pivot(curcol, rows_solved, result.rows, tolerances[c]);
             match pivot_index_result {
                 Some(pivot_index) => {
@@ -62,7 +61,7 @@ impl<K: Scalar> Matrix<K> {
                         //println!("We did need a swap. Resulting matrix:");
                         //println!("{}", result);
                     }
-                    let mut pivot_value = result.data[result.rows * c + rows_solved];
+                    let pivot_value = result.data[result.rows * c + rows_solved];
                     for col_for_rowwise in c..result.cols {
                         result.data[result.rows * col_for_rowwise + rows_solved] /= pivot_value;
                     }
@@ -75,10 +74,10 @@ impl<K: Scalar> Matrix<K> {
                             continue;
                         }
                         //println!("processing row {}...", r);
-                        let mut rowhead = result.data[result.rows * c + r];
+                        let rowhead = result.data[result.rows * c + r];
                         //println!("rowhead is {}", rowhead);
                         for col_for_rowwise in c..result.cols {
-                            let mut mutable_item_just_for_this =
+                            let mutable_item_just_for_this =
                                 result.data[result.rows * col_for_rowwise + rows_solved];
                             //println!("we're gonna subtract THIS: {}", mutable_item_just_for_this);
                             //println!("times THIS: {}", rowhead);
