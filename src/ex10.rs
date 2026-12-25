@@ -2,11 +2,11 @@ use crate::Matrix;
 use crate::Scalar;
 
 impl<K: Scalar> Matrix<K> {
-    fn find_pivot(col &[K], from: usize) -> Option<usize> {
+    fn find_pivot(col: &[K], from: usize, totalrows: usize) -> Option<usize> {
         // XXX will it go and get cloned like a float?... or is it gonna be a yoink from the
         // slice.... who knows!
         let mut max_index = 0_usize;
-        for r in from..self.rows {
+        for r in from..totalrows {
             if col[r] == K::zero() {
                 continue ;
             }
@@ -32,8 +32,8 @@ impl<K: Scalar> Matrix<K> {
         };
         let mut rows_solved: usize = 0;
         for c in 0..result.cols {
-            let mut curclor: &[K] = result.data[(result.rows * c)..(result.rows * (c + 1))];
-            let mut pivot_index_result = find_pivot(curclor, rows_solved);
+            let mut curcol: &[K] = &result.data[(result.rows * c)..(result.rows * (c + 1))];
+            let mut pivot_index_result = Self::find_pivot(curcol, rows_solved, result.rows);
             match pivot_index_result {
                 Some(pivot_index) => {
                     // first make the pivot row be 1 at pivot
@@ -66,5 +66,6 @@ impl<K: Scalar> Matrix<K> {
                 }
             }
         }
+        result
     }
 }

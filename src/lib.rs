@@ -11,6 +11,7 @@ mod ex06;
 mod ex07;
 mod ex08;
 mod ex09;
+mod ex10;
 pub mod matrix;
 pub mod scalar;
 pub mod vector;
