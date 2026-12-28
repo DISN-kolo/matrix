@@ -148,4 +148,16 @@ mod tests {
         assert_eq!(Scalar::pow(9.0_f64, 0.5), 3.0);
         assert_eq!(Scalar::pow(5.0_f32, 0.0), 1.0);
     }
+
+    #[test]
+    fn to_f32() {
+        assert_eq!(1.5_f32.to_f32(), 1.5);
+        assert_eq!((-0.1_f64).to_f32(), -0.1_f32);
+    }
+
+    #[test]
+    fn eps_matches_the_type() {
+        assert_eq!(f32::eps(), f32::EPSILON);
+        assert_eq!(f64::eps(), f64::EPSILON as f32);
+    }
 }

@@ -167,4 +167,27 @@ mod tests {
         let m = Matrix::from([[1., 2.], [3., 4.]]);
         m.mul_add(2., Matrix::from([[1.], [2.]]));
     }
+
+    #[test]
+    fn scalar_mul_add_f64() {
+        assert_eq!(MulAdd::mul_add(2.0_f64, 3., 1.), 7.);
+    }
+
+    #[test]
+    fn vector_operators() {
+        let u = Vector::from([1., 2.]);
+        let v = Vector::from([3., -4.]);
+        assert_eq!(u.clone() + v.clone(), Vector::from([4., -2.]));
+        assert_eq!(u.clone() - v, Vector::from([-2., 6.]));
+        assert_eq!(u * 3., Vector::from([3., 6.]));
+    }
+
+    #[test]
+    fn matrix_operators() {
+        let u = Matrix::from([[1., 2.], [3., 4.]]);
+        let v = Matrix::from([[5., -6.], [7., 8.]]);
+        assert_eq!(u.clone() + v.clone(), Matrix::from([[6., -4.], [10., 12.]]));
+        assert_eq!(u.clone() - v, Matrix::from([[-4., 8.], [-4., -4.]]));
+        assert_eq!(u * 2., Matrix::from([[2., 4.], [6., 8.]]));
+    }
 }

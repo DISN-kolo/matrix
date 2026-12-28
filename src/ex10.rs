@@ -103,3 +103,123 @@ impl<K: Scalar> Matrix<K> {
         result
     }
 }
+
+// input is column-major
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn assert_matrix_close<K: Scalar>(a: &Matrix<K>, b: &Matrix<K>) {
+        assert_eq!(a.rows, b.rows, "Row counts differ");
+        assert_eq!(a.cols, b.cols, "Col counts differ");
+        for i in 0..a.data.len() {
+            let difference = (a.data[i] - b.data[i]).abs();
+            let tolerance = 1e-5 * b.data[i].abs().max(1.);
+            assert!(difference <= tolerance, "\n{}\nis not close to\n{}", a, b);
+        }
+    }
+
+    #[test]
+    fn subject_examples() {
+        let mut u = Matrix::from([[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]]);
+        assert_matrix_close(&u.row_echelon(), &u);
+
+        let mut u = Matrix::from([[1., 3.], [2., 4.]]);
+        let expected = Matrix::from([[1., 0.], [0., 1.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+
+        let mut u = Matrix::from([[1., 2.], [2., 4.]]);
+        let expected = Matrix::from([[1., 0.], [2., 0.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+
+        let mut u = Matrix::from([
+            [8., 4., 8.],
+            [5., 2.5, 5.],
+            [-2., 20., 1.],
+            [4., 4., 4.],
+            [28., -4., 17.],
+        ]);
+        let expected = Matrix::from([
+            [1., 0., 0.],
+            [0.625, 0., 0.],
+            [0., 1., 0.],
+            [0., 0., 1.],
+            [-12.1666667, -3.6666667, 29.5],
+        ]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    #[test]
+    fn zero_on_the_diagonal_needs_a_swap() {
+        let mut u = Matrix::from([[0., 2.], [3., 0.]]);
+        let expected = Matrix::from([[1., 0.], [0., 1.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    #[test]
+    fn leading_zero_column_is_skipped() {
+        let mut u = Matrix::from([[0., 0.], [2., 4.], [3., 5.]]);
+        let expected = Matrix::from([[0., 0.], [1., 0.], [0., 1.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    #[test]
+    fn zero_matrix_is_unchanged() {
+        let mut u = Matrix::from([[0., 0.], [0., 0.]]);
+        assert_eq!(u.row_echelon(), u);
+    }
+
+    #[test]
+    fn more_rows_than_cols() {
+        let mut u = Matrix::from([[1., 2., 3.], [4., 5., 6.]]);
+        let expected = Matrix::from([[1., 0., 0.], [0., 1., 0.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    // The leftovers of rounding must not be mistaken for a third pivot
+    #[test]
+    fn rank_deficient_f32() {
+        let mut u = Matrix::from([[1.0_f32, 2., 3.], [4., 5., 6.], [7., 8., 9.]]);
+        let expected = Matrix::from([[1., 0., 0.], [0., 1., 0.], [-1., 2., 0.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    #[test]
+    fn rank_deficient_f64() {
+        let mut u = Matrix::from([[1.0_f64, 2., 3.], [4., 5., 6.], [7., 8., 9.]]);
+        let expected = Matrix::from([[1., 0., 0.], [0., 1., 0.], [-1., 2., 0.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    #[test]
+    fn tiny_values_still_count_as_pivots() {
+        let mut u = Matrix::from([[1e-10, 0.], [0., 1e-10]]);
+        let expected = Matrix::from([[1., 0.], [0., 1.]]);
+        assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    #[test]
+    fn leaves_the_original_untouched() {
+        let mut u = Matrix::from([[1., 3.], [2., 4.]]);
+        u.row_echelon();
+        assert_eq!(u, Matrix::from([[1., 3.], [2., 4.]]));
+    }
+
+    #[test]
+    fn find_pivot_picks_largest_absolute_value() {
+        let col = [1., -7., 3.];
+        assert_eq!(Matrix::find_pivot(&col, 0, 3, 0.), Some(1));
+    }
+
+    #[test]
+    fn find_pivot_ignores_rows_before_from() {
+        let col = [100., 2., 3.];
+        assert_eq!(Matrix::find_pivot(&col, 1, 3, 0.), Some(2));
+    }
+
+    #[test]
+    fn find_pivot_rejects_values_within_tolerance() {
+        let col = [0.001, -0.002];
+        assert_eq!(Matrix::find_pivot(&col, 0, 2, 0.01), None);
+    }
+}
