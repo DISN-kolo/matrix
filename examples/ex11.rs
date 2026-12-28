@@ -1,6 +1,7 @@
 use matrix::Matrix;
 
 fn main() {
+    /*
     let mut u = Matrix::from([
     [ 1., -1.],
     [-1., 1.],
@@ -21,12 +22,14 @@ fn main() {
     ]);
     println!("{}", u.determinant());
     // -174.0
+    */
     let mut u = Matrix::from([
     [ 8., 4., 8., 28.],
     [ 5., 2.5, 5., -4.],
     [ -2., 20., 1., 17.],
     [4., 4., 4., 1.],
     ]);
+    println!("{}", u);
     println!("{}", u.determinant());
     // 1032
 }
