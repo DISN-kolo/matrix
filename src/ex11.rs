@@ -1,7 +1,7 @@
 use crate::Matrix;
 use crate::Scalar;
 
-impl<K: Scalar> Matrix<K>{
+impl<K: Scalar> Matrix<K> {
     pub fn determinant(&mut self) -> K {
         assert_eq!(self.rows, self.cols, "Matrix must be square");
         if self.rows == 2 {
@@ -41,10 +41,13 @@ impl<K: Scalar> Matrix<K>{
                     for r in (rows_solved + 1)..helper_m.rows {
                         let rowhead = helper_m.data[helper_m.rows * c + r];
                         for col_for_rowwise in c..helper_m.cols {
-                            let mutable_item_just_for_this =
-                                helper_m.data[helper_m.rows * col_for_rowwise + rows_solved] / pivot_value * rowhead;
+                            let mutable_item_just_for_this = helper_m.data
+                                [helper_m.rows * col_for_rowwise + rows_solved]
+                                / pivot_value
+                                * rowhead;
                             //println!("the multiplier: {}", mutable_item_just_for_this);
-                            helper_m.data[helper_m.rows * col_for_rowwise + r] -= mutable_item_just_for_this;
+                            helper_m.data[helper_m.rows * col_for_rowwise + r] -=
+                                mutable_item_just_for_this;
                         }
                     }
                     rows_solved += 1;

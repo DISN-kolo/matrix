@@ -2,7 +2,12 @@ use crate::Matrix;
 use crate::Scalar;
 
 impl<K: Scalar> Matrix<K> {
-    pub(crate) fn find_pivot(col: &[K], from: usize, totalrows: usize, tolerance: f32) -> Option<usize> {
+    pub(crate) fn find_pivot(
+        col: &[K],
+        from: usize,
+        totalrows: usize,
+        tolerance: f32,
+    ) -> Option<usize> {
         let mut max_index = from;
         for r in from..totalrows {
             if col[r].abs() > col[max_index].abs() {
