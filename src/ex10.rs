@@ -2,8 +2,7 @@ use crate::Matrix;
 use crate::Scalar;
 
 impl<K: Scalar> Matrix<K> {
-    // TODO (maybe) just pass a chunk of the column? none of that "from" stuff?
-    fn find_pivot(col: &[K], from: usize, totalrows: usize, tolerance: f32) -> Option<usize> {
+    pub(crate) fn find_pivot(col: &[K], from: usize, totalrows: usize, tolerance: f32) -> Option<usize> {
         let mut max_index = from;
         for r in from..totalrows {
             if col[r].abs() > col[max_index].abs() {
@@ -15,7 +14,7 @@ impl<K: Scalar> Matrix<K> {
         }
         return Some(max_index);
     }
-    fn column_tolerances(&self) -> Vec<f32> {
+    pub(crate) fn column_tolerances(&self) -> Vec<f32> {
         let longest_side = self.rows.max(self.cols) as f32;
         let mut result = Vec::with_capacity(self.cols);
         for col in self.data.chunks(self.rows) {

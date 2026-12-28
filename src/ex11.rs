@@ -2,46 +2,62 @@ use crate::Matrix;
 use crate::Scalar;
 
 impl<K: Scalar> Matrix<K>{
-    fn calculate_the_rest(&mut self, positive: bool, starting_col: i32) -> K {
-        let mut result = K::one();
-        if positive == true {
-            for i in 1..self.cols {
-                // local_r should just be "i", always. I think
-                let local_c = (i as i32 + starting_col).rem_euclid(self.cols as i32);
-                println!("  let's go to coordinate c: {} r: {}", local_c, i);
-                println!("    the value: {}", self.data[self.rows * local_c as usize + i]);
-                result *= self.data[self.rows * local_c as usize + i];
-            }
-        }
-        else {
-            for i in 1..self.cols {
-                let local_c = (starting_col - i as i32).rem_euclid(self.cols as i32);
-                println!("  let's go to coordinate c: {} r: {}", local_c, i);
-                println!("    the value: {}", self.data[self.rows * local_c as usize + i]);
-                result *= self.data[self.rows * local_c as usize + i];
-            }
-        }
-        result
-    }
     pub fn determinant(&mut self) -> K {
         assert_eq!(self.rows, self.cols, "Matrix must be square");
-        let mut result = K::zero();
-        // positive diagonals first
-        for c in 0..self.cols {
-            println!("Time to calculate the positive diagonal {}", c);
-            let the_rest_of_the_diagonal = self.calculate_the_rest(true, c as i32);
-            println!("...while the first number in that mult is {}", self.data[self.rows * c]);
-            println!("so the diagonal mult is: {}", self.data[self.rows * c] * the_rest_of_the_diagonal);
-            result = self.data[self.rows * c].mul_add(the_rest_of_the_diagonal, result);
+        if self.rows == 2 {
+            // "we make a special trip - just for you - same low price"
+            return self.data[0] * self.data[3] - self.data[1] * self.data[2];
         }
-        // then the negatives
-        for c in 0..self.cols {
-            println!("Time to calculate the negative diagonal {}", c);
-            let the_rest_of_the_diagonal = self.calculate_the_rest(false, c as i32);
-            println!("...while the first number in that mult is {}", self.data[self.rows * c]);
-            println!("so the diagonal mult is: {}", self.data[self.rows * c] * -the_rest_of_the_diagonal);
-            result = self.data[self.rows * c].mul_add(-the_rest_of_the_diagonal, result);
+        let tolerances = self.column_tolerances();
+        let mut helper_m = self.clone();
+        let mut rows_solved: usize = 0;
+        let mut det_sign = K::one();
+        let mut result = K::one();
+        for c in 0..helper_m.cols {
+            let curcol: &[K] = &helper_m.data[(helper_m.rows * c)..(helper_m.rows * (c + 1))];
+            let pivot_index_helper_m =
+                Self::find_pivot(curcol, rows_solved, helper_m.rows, tolerances[c]);
+            match pivot_index_helper_m {
+                Some(pivot_index) => {
+                    // first make the pivot row be 1 at pivot. oh, and put it at rows_solved
+                    // row-wise index before that.
+                    // IF NOT ALREADY!
+                    if pivot_index != rows_solved {
+                        let mut tmp_exchange_element;
+                        for col_for_tmp_storage in c..helper_m.cols {
+                            tmp_exchange_element =
+                                helper_m.data[helper_m.rows * col_for_tmp_storage + rows_solved];
+                            helper_m.data[helper_m.rows * col_for_tmp_storage + rows_solved] =
+                                helper_m.data[helper_m.rows * col_for_tmp_storage + pivot_index];
+                            helper_m.data[helper_m.rows * col_for_tmp_storage + pivot_index] =
+                                tmp_exchange_element;
+                        }
+                        det_sign *= -K::one();
+                    }
+                    let pivot_value = helper_m.data[helper_m.rows * c + rows_solved];
+                    // do not /= by the pivot value since we're here for the determinant.
+                    // go thru the rest of the rows. multiply the corresponding columns
+                    // by this row's starting number and subtract.
+                    for r in (rows_solved + 1)..helper_m.rows {
+                        let rowhead = helper_m.data[helper_m.rows * c + r];
+                        for col_for_rowwise in c..helper_m.cols {
+                            let mutable_item_just_for_this =
+                                helper_m.data[helper_m.rows * col_for_rowwise + rows_solved] / pivot_value * rowhead;
+                            //println!("the multiplier: {}", mutable_item_just_for_this);
+                            helper_m.data[helper_m.rows * col_for_rowwise + r] -= mutable_item_just_for_this;
+                        }
+                    }
+                    rows_solved += 1;
+                }
+                None => {
+                    return K::zero();
+                }
+            }
+            //println!("thus far:");
+            //println!("{}", helper_m);
+            result *= helper_m.data[c * helper_m.rows + c];
         }
-        result
+        //println!("helper_m:\n{}", helper_m);
+        result * det_sign
     }
 }
