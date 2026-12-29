@@ -17,7 +17,7 @@ impl<K: Scalar> Matrix<K> {
                 }
             }
             if good_values == 0_usize {
-                break ;
+                break;
             }
             good_rows += 1;
         }
