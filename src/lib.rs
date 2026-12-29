@@ -13,7 +13,7 @@ mod ex08;
 mod ex09;
 mod ex10;
 mod ex11;
-//mod ex12;
+mod ex12;
 mod ex13;
 pub mod matrix;
 pub mod scalar;
