@@ -98,7 +98,10 @@ impl<K: Scalar> Matrix<K> {
                 }
                 None => {
                     //println!("No pivot spotted");
-                    continue;
+                    // rounding noise cleanup (see: tolerance)
+                    for r in rows_solved..result.rows {
+                        result.data[result.rows * c + r] = K::zero();
+                    }
                 }
             }
         }
@@ -191,6 +194,22 @@ mod tests {
         let mut u = Matrix::from([[1.0_f64, 2., 3.], [4., 5., 6.], [7., 8., 9.]]);
         let expected = Matrix::from([[1., 0., 0.], [0., 1., 0.], [-1., 2., 0.]]);
         assert_matrix_close(&u.row_echelon(), &expected);
+    }
+
+    // Dividing by the pivot (7) is inexact, so the last column ends up with rounding noise where
+    // a third pivot would be. It must be an exact 0, not just close to it
+    #[test]
+    fn pivotless_column_leftovers_are_exactly_zero_f32() {
+        let mut u = Matrix::from([[1.0_f32, 4., 7.], [2., 5., 8.], [3., 6., 9.]]);
+        let result = u.row_echelon();
+        assert_eq!(result.data[2 * result.rows + 2], 0.);
+    }
+
+    #[test]
+    fn pivotless_column_leftovers_are_exactly_zero_f64() {
+        let mut u = Matrix::from([[1.0_f64, 4., 7.], [2., 5., 8.], [3., 6., 9.]]);
+        let result = u.row_echelon();
+        assert_eq!(result.data[2 * result.rows + 2], 0.);
     }
 
     #[test]
