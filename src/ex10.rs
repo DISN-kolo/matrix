@@ -19,6 +19,8 @@ impl<K: Scalar> Matrix<K> {
         }
         return Some(max_index);
     }
+    // unfortunately an f32, might need to do something about it - ESPECIALLY considering complex
+    // numbers down the line. XXX
     pub(crate) fn column_tolerances(&self) -> Vec<f32> {
         let longest_side = self.rows.max(self.cols) as f32;
         let mut result = Vec::with_capacity(self.cols);
