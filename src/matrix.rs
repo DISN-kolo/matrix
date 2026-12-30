@@ -17,6 +17,11 @@ impl<K> Matrix<K> {
     pub fn cols(&self) -> usize {
         self.cols
     }
+
+    // Raw elements in col-major order
+    pub fn as_slice(&self) -> &[K] {
+        &self.data
+    }
 }
 
 // Enables `Matrix::from([[1., 3.], [2., 4.]])`, one inner array per col.
