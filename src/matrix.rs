@@ -70,6 +70,12 @@ mod tests {
     }
 
     #[test]
+    fn as_slice_is_col_major() {
+        let m = Matrix::from([[1, 2, 3], [4, 5, 6]]);
+        assert_eq!(m.as_slice(), &[1, 2, 3, 4, 5, 6]);
+    }
+
+    #[test]
     fn display() {
         let m = Matrix::from([[1, 2], [3, 4]]);
         assert_eq!(m.to_string(), "[1, 3]\n[2, 4]");
